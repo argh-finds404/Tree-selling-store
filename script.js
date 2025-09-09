@@ -18,7 +18,19 @@ const loadTreeContainer = () => {
 };
 
 
+const manageSpinner=(status)=>{
+if(status===true){
+  document.getElementById('spinner').classList.remove('hidden');
+  document.getElementById('cards-container').classList.add('hidden');
+}
+else{
+  document.getElementById('cards-container').classList.remove('hidden');
+  document.getElementById('spinner').classList.add('hidden');
+}
+}
+
 const loadTreeCards=(id)=>{
+  manageSpinner(true);
    let apiUrl;
     id = Number(id);
   if(id === 0){
@@ -162,6 +174,7 @@ const displayTreeCards=(allPlants)=>{
     `;
     cardContainer.append(card);
   });
+  manageSpinner(false);
 }
 
 
