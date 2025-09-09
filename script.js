@@ -17,65 +17,64 @@ const loadTreeContainer = () => {
     });
 };
 
+const manageSpinner = (status) => {
+  if (status === true) {
+    document.getElementById("spinner").classList.remove("hidden");
+    document.getElementById("cards-container").classList.add("hidden");
+  } else {
+    document.getElementById("cards-container").classList.remove("hidden");
+    document.getElementById("spinner").classList.add("hidden");
+  }
+};
 
-const manageSpinner=(status)=>{
-if(status===true){
-  document.getElementById('spinner').classList.remove('hidden');
-  document.getElementById('cards-container').classList.add('hidden');
-}
-else{
-  document.getElementById('cards-container').classList.remove('hidden');
-  document.getElementById('spinner').classList.add('hidden');
-}
-}
-
-const loadTreeCards=(id)=>{
+const loadTreeCards = (id) => {
   manageSpinner(true);
-   let apiUrl;
-    id = Number(id);
-  if(id === 0){
-    apiUrl='https://openapi.programming-hero.com/api/plants';
-  }
-  else{
-    apiUrl=`https://openapi.programming-hero.com/api/category/${id}`;
+  let apiUrl;
+  id = Number(id);
+  if (id === 0) {
+    apiUrl = "https://openapi.programming-hero.com/api/plants";
+  } else {
+    apiUrl = `https://openapi.programming-hero.com/api/category/${id}`;
   }
 
-  fetch(apiUrl).then(res=>res.json()).then(data=> {
-  document.querySelectorAll('#tree-category-container button').forEach(btn => {
-        btn.classList.remove('bg-[#15803D]', 'text-white');
-        btn.classList.add('text-[#1F2937]');
-      });
+  fetch(apiUrl)
+    .then((res) => res.json())
+    .then((data) => {
+      document
+        .querySelectorAll("#tree-category-container button")
+        .forEach((btn) => {
+          btn.classList.remove("bg-[#15803D]", "text-white");
+          btn.classList.add("text-[#1F2937]");
+        });
 
       // Add active class to clicked button
       const clickBtn = document.getElementById(`catagory-btn-${id}`);
-      clickBtn.classList.add('bg-[#15803D]', 'text-white');
-      clickBtn.classList.remove('text-[#1F2937]');
+      clickBtn.classList.add("bg-[#15803D]", "text-white");
+      clickBtn.classList.remove("text-[#1F2937]");
 
-     displayTreeCards(data.plants);
-  });
+      displayTreeCards(data.plants);
+    });
 };
-
 
 const openPlantModal = (plantId) => {
   // Find the plant object from the currently displayed plants
-  const plant = cachedPlants.find(p => p.id === plantId);
+  const plant = cachedPlants.find((p) => p.id === plantId);
   if (!plant) return;
 
-  document.getElementById('modal-plant-name').textContent = plant.name;
-  document.getElementById('modal-plant-image').src = plant.image;
-  document.getElementById('modal-plant-category').textContent = plant.category;
-  document.getElementById('modal-plant-price').textContent = plant.price;
-  document.getElementById('modal-plant-description').textContent = plant.description;
+  document.getElementById("modal-plant-name").textContent = plant.name;
+  document.getElementById("modal-plant-image").src = plant.image;
+  document.getElementById("modal-plant-category").textContent = plant.category;
+  document.getElementById("modal-plant-price").textContent = plant.price;
+  document.getElementById("modal-plant-description").textContent =
+    plant.description;
 
-  
-  const modal = document.getElementById('plant_modal');
+  const modal = document.getElementById("plant_modal");
   if (typeof modal.showModal === "function") {
-    modal.showModal(); 
+    modal.showModal();
   } else {
     alert("browser does not support <dialog>.");
   }
 };
-
 
 const updateCartUI = () => {
   // check if cart container exists, if not create it
@@ -88,7 +87,7 @@ const updateCartUI = () => {
   }
   cartSection.innerHTML = "";
 
-  cart.forEach(item => {
+  cart.forEach((item) => {
     const cartItem = document.createElement("div");
     cartItem.innerHTML = `
       <div class="card w-76 bg-base-100 card-xs shadow-sm">
@@ -112,13 +111,11 @@ const updateCartUI = () => {
   cartSection.append(totalDiv);
 };
 
-
-
 const addToCart = (plantId) => {
-  const plant = cachedPlants.find(p => p.id === plantId);
+  const plant = cachedPlants.find((p) => p.id === plantId);
   if (!plant) return;
 
-  const existing = cart.find(item => item.id === plantId);
+  const existing = cart.find((item) => item.id === plantId);
   if (existing) {
     existing.qty += 1;
   } else {
@@ -130,7 +127,7 @@ const addToCart = (plantId) => {
 };
 
 const removeFromCart = (plantId) => {
-  const itemIndex = cart.findIndex(item => item.id === plantId);
+  const itemIndex = cart.findIndex((item) => item.id === plantId);
   if (itemIndex > -1) {
     total -= cart[itemIndex].price * cart[itemIndex].qty;
     cart.splice(itemIndex, 1);
@@ -138,21 +135,16 @@ const removeFromCart = (plantId) => {
   }
 };
 
-
-
-
-
-
-const displayTreeCards=(allPlants)=>{
+const displayTreeCards = (allPlants) => {
   cachedPlants = allPlants;
-  const cardContainer=document.getElementById("cards-container");
-  cardContainer.innerHTML="";
+  const cardContainer = document.getElementById("cards-container");
+  cardContainer.innerHTML = "";
 
-  allPlants.forEach(plant => {
+  allPlants.forEach((plant) => {
     // console.log(plant);
 
-    const card=document.createElement("div");
-    card.innerHTML=`
+    const card = document.createElement("div");
+    card.innerHTML = `
       <div class="card bg-base-100 w-full sm:w-80 shadow-sm">
   <figure class="px-4 pt-4 pb-3">
     <img
@@ -175,16 +167,14 @@ const displayTreeCards=(allPlants)=>{
     cardContainer.append(card);
   });
   manageSpinner(false);
-}
-
-
+};
 
 const displayTreeContainer = (allCatagories) => {
   // get the container & empty it
   const treeContainer = document.getElementById("tree-category-container");
   treeContainer.innerHTML = "";
 
-  // create all trees btn 
+  // create all trees btn
   const allBtnDiv = document.createElement("div");
   allBtnDiv.innerHTML = `
     <button id="catagory-btn-${0}" onclick="loadTreeCards(0)" 
@@ -205,7 +195,6 @@ const displayTreeContainer = (allCatagories) => {
     // append it
     treeContainer.append(btnDiv);
   }
-  
 };
 
 loadTreeContainer();
