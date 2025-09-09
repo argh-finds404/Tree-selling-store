@@ -2,3 +2,227 @@
     background-color: #15803D;
     font: white !important; 
 }
+
+
+@media (max-width: 768px) {
+  .banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .banner .img1 {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+  }
+
+  .banner .contents-details {
+    margin: 20px 0;
+    text-align: center;
+  }
+
+  .banner .contents-details p {
+    margin-left: 0 !important;
+  }
+
+  .banner .nav-button {
+    margin: 10px auto 0;
+  }
+}
+
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+  
+  .main-content .flex {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem; 
+  }
+
+
+  .main-content section:first-of-type {
+    margin: 0;
+    padding: 1rem;
+    text-align: center;
+    width: 100%;
+  }
+
+  
+  #cards-container {
+    width: 100%;
+    justify-items: center;
+    gap: 1.5rem;
+  }
+
+  
+  #cart-section {
+    width: 100% !important;
+    margin: 0;
+    height: auto; 
+  }
+
+  
+  #cart-section .cart-item {
+    width: 100% !important;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  #cart-section .cart-item img {
+    max-width: 100px;
+    height: auto;
+  }
+
+  #cart-section .cart-item-content {
+    flex: 1; 
+  }
+}
+
+
+@media (max-width: 640px) {
+  #cards-container {
+    grid-template-columns: 1fr; 
+  }
+}
+
+
+@media (min-width: 641px) and (max-width: 768px) {
+  #cards-container {
+    grid-template-columns: repeat(2, 1fr); 
+  }
+}
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+
+  section > p + div.flex {
+    flex-direction: column !important;
+    align-items: center;
+    gap: 1.5rem !important; 
+  }
+
+  section > p + div.flex .card {
+    width: 90% !important;    
+    max-width: 22rem !important;
+  }
+
+  section > p + div.flex .card .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* Mobile: About the Campaign section */
+@media (max-width: 768px) {
+  /* Stack image and text vertically */
+  section.min-h-\[500px\] .flex {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem !important; /* reduce padding for mobile */
+    gap: 1.5rem; /* spacing between image and text */
+  }
+
+  /* Image adjustments */
+  section.min-h-\[500px\] img {
+    width: 70% !important;
+    height: auto !important;
+    margin: 0 auto 1rem auto; /* center image with spacing below */
+  }
+
+  /* Paragraph adjustments */
+  section.min-h-\[500px\] p {
+    font-size: 0.95rem !important; /* slightly smaller on mobile */
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  /* List items adjustments */
+  section.min-h-\[500px\] li {
+    list-style-position: inside;  /* bullets inside text */
+    padding-left: 1.2rem !important;  /* slight indent for readability */
+    margin-left: 0 !important;        /* reset default margin */
+    text-align: left;                 /* keep text aligned with bullet */
+    font-size: 0.9rem;                /* slightly smaller text */
+    line-height: 1.4rem;              /* comfortable spacing */
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Mobile: Plant a Tree Today section */
+@media (max-width: 768px) {
+  /* shrink the card itself */
+  section.bg-\[\#166534\] .card {
+    width: 90% !important;     /* make narrower on mobile */
+    max-width: 20rem !important;
+    height: auto !important;   /* let it expand naturally */
+    margin-top: 2rem !important;
+    padding: 1rem !important;
+  }
+
+  /* adjust inputs, select, button */
+  section.bg-\[\#166534\] .card .input,
+  section.bg-\[\#166534\] .card .select,
+  section.bg-\[\#166534\] .card .btn {
+    width: 100% !important;
+    max-width: 18rem;
+    font-size: 0.85rem;       /* slightly smaller text */
+    padding: 0.5rem 0.75rem;  /* balanced padding for touch */
+  }
+
+  /* section title */
+  section.bg-\[\#166534\] p {
+    font-size: 1.5rem !important; /* scale down headline */
+    padding-top: 2rem !important;
+  }
+
+  /* button spacing */
+  section.bg-\[\#166534\] .btn {
+    margin-top: 0.75rem !important;
+  }
+}
+

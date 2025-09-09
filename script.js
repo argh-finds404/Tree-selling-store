@@ -153,7 +153,7 @@ const displayTreeCards=(allPlants)=>{
 
     const card=document.createElement("div");
     card.innerHTML=`
-      <div class="card bg-base-100 w-80 shadow-sm">
+      <div class="card bg-base-100 w-full sm:w-80 shadow-sm">
   <figure class="px-4 pt-4 pb-3">
     <img
       src="${plant.image}"
