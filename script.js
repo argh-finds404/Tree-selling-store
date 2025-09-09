@@ -153,11 +153,11 @@ const displayTreeCards=(allPlants)=>{
 
     const card=document.createElement("div");
     card.innerHTML=`
-      <div class="card bg-base-100 w-96 shadow-sm">
+      <div class="card bg-base-100 w-80 shadow-sm">
   <figure class="px-4 pt-4 pb-3">
     <img
       src="${plant.image}"
-      class="rounded-xl w-full h-68 object-cover" />
+      class="rounded-xl w-full h-56 object-cover" />
   </figure>
   <div class="card-body px-4 py-4 items-start text-left">
    <button onclick="openPlantModal(${plant.id})" class="btn-ghost self-start font-lg font-semibold text-[#1F2937]">${plant.name}</button>
@@ -167,7 +167,7 @@ const displayTreeCards=(allPlants)=>{
       <span class="font-bold">৳<span>${plant.price}</span></span>
     </div>
     <div class="card-actions w-full">
-    <button onclick="addToCart(${plant.id})" class="btn rounded-full  w-full px-5 py-5 font-xl justify-center text-center bg-[#15803D] text-white">Add to Cart</button>
+    <button onclick="addToCart(${plant.id})" class="btn rounded-full  w-full px-5 py-3 font-xl justify-center text-center bg-[#15803D] text-white">Add to Cart</button>
     </div>
   </div>
 </div>
