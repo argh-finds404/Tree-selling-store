@@ -1,5 +1,8 @@
 
 let cachedPlants = [];
+let cart = [];
+let total = 0;
+
 
 const loadTreeContainer = () => {
   fetch("https://openapi.programming-hero.com/api/categories")
@@ -33,14 +36,6 @@ const loadTreeCards=(id)=>{
 };
 
 
-// {
-// id: 1
-// image: "https://i.ibb.co.com/cSQdg7tf/mango-min.jpg"
-// name: "Mango Tree"
-// description: "A fast-growing tropical tree that produces delicious, juicy mangoes during summer. Its dense green canopy offers shade, while its sweet fruits are rich in vitamins and minerals."
-// category: "Fruit Tree"
-// price: 500
-// }
 
 
 const openPlantModal = (plantId) => {
@@ -48,21 +43,84 @@ const openPlantModal = (plantId) => {
   const plant = cachedPlants.find(p => p.id === plantId);
   if (!plant) return;
 
-  // Populate modal content
   document.getElementById('modal-plant-name').textContent = plant.name;
   document.getElementById('modal-plant-image').src = plant.image;
   document.getElementById('modal-plant-category').textContent = plant.category;
   document.getElementById('modal-plant-price').textContent = plant.price;
   document.getElementById('modal-plant-description').textContent = plant.description;
 
-  // Show modal
+  
   const modal = document.getElementById('plant_modal');
   if (typeof modal.showModal === "function") {
-    modal.showModal(); // Native dialog method
+    modal.showModal(); 
   } else {
-    alert("Your browser does not support <dialog>.");
+    alert("browser does not support <dialog>.");
   }
 };
+
+
+const updateCartUI = () => {
+  // check if cart container exists, if not create it
+  let cartSection = document.getElementById("cart-items");
+  if (!cartSection) {
+    cartSection = document.createElement("div");
+    cartSection.id = "cart-items";
+    cartSection.className = "p-3 overflow-auto space-y-3";
+    document.getElementById("cart-section").appendChild(cartSection);
+  }
+  cartSection.innerHTML = "";
+
+  cart.forEach(item => {
+    const cartItem = document.createElement("div");
+    cartItem.innerHTML = `
+      <div class="card w-76 bg-base-100 card-xs shadow-sm">
+        <div class="card-body bg-[#F0FDF4] flex flex-row justify-between items-center">
+          <div class="pl-3">
+            <p class="text-[#1F2937] text-lg font-semibold">${item.name}</p>
+            <p class="text-sm">৳<span>${item.price}</span> ✕ ${item.qty}</p>
+          </div>
+          <div class="pr-3">
+            <i class="fa-solid fa-xmark cursor-pointer" onclick="removeFromCart(${item.id})"></i>
+          </div>
+        </div>
+      </div>
+    `;
+    cartSection.append(cartItem);
+  });
+
+  const totalDiv = document.createElement("div");
+  totalDiv.classList.add("p-3", "font-bold", "text-right");
+  totalDiv.innerHTML = `Total: ৳${total}`;
+  cartSection.append(totalDiv);
+};
+
+
+
+const addToCart = (plantId) => {
+  const plant = cachedPlants.find(p => p.id === plantId);
+  if (!plant) return;
+
+  const existing = cart.find(item => item.id === plantId);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...plant, qty: 1 });
+  }
+
+  total += plant.price;
+  updateCartUI();
+};
+
+const removeFromCart = (plantId) => {
+  const itemIndex = cart.findIndex(item => item.id === plantId);
+  if (itemIndex > -1) {
+    total -= cart[itemIndex].price * cart[itemIndex].qty;
+    cart.splice(itemIndex, 1);
+    updateCartUI();
+  }
+};
+
+
 
 
 
@@ -91,7 +149,7 @@ const displayTreeCards=(allPlants)=>{
       <span class="font-bold">৳<span>${plant.price}</span></span>
     </div>
     <div class="card-actions w-full">
-     <button class="btn rounded-full  w-full px-5 py-5 font-xl justify-center text-center bg-[#15803D] text-white ">Add to Cart</button>
+    <button onclick="addToCart(${plant.id})" class="btn rounded-full  w-full px-5 py-5 font-xl justify-center text-center bg-[#15803D] text-white">Add to Cart</button>
     </div>
   </div>
 </div>
@@ -107,7 +165,7 @@ const displayTreeContainer = (allCatagories) => {
   const treeContainer = document.getElementById("tree-category-container");
   treeContainer.innerHTML = "";
 
-  // create all trees btn manually
+  // create all trees btn 
   const allBtnDiv = document.createElement("div");
   allBtnDiv.innerHTML = `
     <button id="catagory-btn-${0}" onclick="loadTreeCards(0)" 
