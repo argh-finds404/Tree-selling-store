@@ -1,14 +1,22 @@
-
 let cachedPlants = [];
 let cart = [];
 let total = 0;
 
-
 const loadTreeContainer = () => {
   fetch("https://openapi.programming-hero.com/api/categories")
     .then((res) => res.json())
-    .then((data) => displayTreeContainer(data.categories));
+    .then((data) => {
+      displayTreeContainer(data.categories);
+      loadTreeCards(0);
+
+      const allBtn = document.getElementById("catagory-btn-0");
+      if (allBtn) {
+        allBtn.classList.add("bg-[#15803D]", "text-white");
+        allBtn.classList.remove("text-[#1F2937]");
+      }
+    });
 };
+
 
 const loadTreeCards=(id)=>{
    let apiUrl;
@@ -34,8 +42,6 @@ const loadTreeCards=(id)=>{
      displayTreeCards(data.plants);
   });
 };
-
-
 
 
 const openPlantModal = (plantId) => {
@@ -186,6 +192,7 @@ const displayTreeContainer = (allCatagories) => {
     // append it
     treeContainer.append(btnDiv);
   }
+  
 };
 
 loadTreeContainer();
